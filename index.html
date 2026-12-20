@@ -105,9 +105,9 @@
       📸 Seguinos en Instagram
     </a>
 
-<a class="btn btn-pay" href="https://852u.adj.st/mplayer/send_money_redirector?user_id="3954573076"&adj_redirect=https://www.mercadopago.com.ar&adj_redirect_macos=https://www.mercadopago.com.ar" style="margin-bottom:8px;">
-  ↗ Abrir Mercado Pago
-</a>
+    <button class="btn btn-pay" onclick="abrirModal()">
+      💸 Transferir por Mercado Pago
+    </button>
   </div>
 
   <div id="mp-modal">
@@ -120,11 +120,11 @@
         Transferí directo a la cuenta del local.
       </p>
 
-      <button class="btn btn-pay" onclick="abrirMercadoPago()" style="margin-bottom:8px;">
+      <a class="btn btn-pay" href="https://852u.adj.st/mplayer/send_money_redirector?user_id=6262791539171917&adj_redirect=https://www.mercadopago.com.ar&adj_redirect_macos=https://www.mercadopago.com.ar" target="_blank" rel="noopener noreferrer" style="margin-bottom:8px;">
         ↗ Abrir Mercado Pago
-      </button>
+      </a>
       <p style="font-size:.8rem; color:#667085; margin-bottom:18px;">
-        Si no carga el destinatario, usá el alias de abajo.
+        Se abre la app con los datos ya cargados. Solo ponés el monto.
       </p>
 
       <p style="font-size:.85rem; color:#475467; margin-bottom:8px;">
@@ -148,14 +148,6 @@
     }
     function cerrarModal() {
       document.getElementById("mp-modal").style.display = "none";
-    }
-    function abrirMercadoPago() {
-      if (navigator.clipboard) navigator.clipboard.writeText(ALIAS).catch(() => {});
-      const timer = setTimeout(() => {
-        window.open("https://www.mercadopago.com.ar", "_blank", "noopener,noreferrer");
-      }, 1200);
-      window.addEventListener("blur", () => clearTimeout(timer), { once: true });
-      window.location.href = "mercadopago://home";
     }
     function copiarAliasModal() {
       navigator.clipboard.writeText(ALIAS).then(() => {
