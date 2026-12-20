@@ -41,18 +41,25 @@
     .btn-menu { background: #2e5a27; color: #ffffff; }
     .btn-ig { background: #e1306c; color: #ffffff; }
     .btn-pay { background: #009ee3; color: #ffffff; }
+    .btn-copy {
+      background: #f0f4ee;
+      color: #2e5a27;
+      border: 1px solid #c9d8c5;
+    }
     .alias-box {
       background: #f0f4ee;
       border: 1px dashed #2e5a27;
       border-radius: 10px;
-      padding: 11px;
-      font-size: 0.95rem;
+      padding: 12px;
+      font-size: 1.05rem;
       color: #2e5a27;
       word-break: break-all;
+      margin-bottom: 10px;
     }
     .copied {
       display: none;
-      margin-top: 10px;
+      margin-top: 8px;
+      margin-bottom: 14px;
       font-size: 0.9rem;
       font-weight: 600;
       color: #2e5a27;
@@ -97,7 +104,7 @@
     <h1>La Ensaladería MDQ</h1>
     <p class="sub">¡Gracias por elegirnos! Elegí una opción:</p>
 
-    <a class="btn btn-menu" href="https://docs.google.com/document/d/1HFrUF-m1ewgRmTIgcTiMUFytxbN_m9J4JkaHnQQzhgs/edit?tab=t.0" target="_blank" rel="noopener noreferrer">
+    <a class="btn btn-menu" href="TU_LINK_DEL_MENU" target="_blank" rel="noopener noreferrer">
       🥗 Ver el Menú
     </a>
 
@@ -116,27 +123,23 @@
         <strong>Pagar por transferencia</strong>
         <button class="close-btn" onclick="cerrarModal()">✕</button>
       </div>
-      <p style="color:#5c6b5a; font-size:.9rem; margin-bottom:16px;">
-        Transferí directo a la cuenta del local.
+      <p style="color:#5c6b5a; font-size:.9rem; margin-bottom:14px;">
+        1. Copiá el alias del local (sin comisión).<br />
+        2. Abrí Mercado Pago o tu banco y transferí.
       </p>
 
-      <a class="btn btn-pay" href="https://852u.adj.st/mplayer/send_money_redirector?user_id=6262791539171917&adj_redirect=https://www.mercadopago.com.ar&adj_redirect_macos=https://www.mercadopago.com.ar" target="_blank" rel="noopener noreferrer" style="margin-bottom:8px;">
-        ↗ Abrir Mercado Pago
-      </a>
-      <p style="font-size:.8rem; color:#667085; margin-bottom:18px;">
-        Se abre la app con los datos ya cargados. Solo ponés el monto.
-      </p>
-
-      <p style="font-size:.85rem; color:#475467; margin-bottom:8px;">
-        ¿No tenés Mercado Pago? Copiá el alias y transferí desde tu banco.
-      </p>
-      <div class="alias-box" style="margin-bottom:10px;">
-        <strong id="alias-texto">TU.ALIAS.AQUI</strong>
+      <div class="alias-box">
+        <strong id="alias-texto">laensaladeria1</strong>
       </div>
-      <button class="btn" onclick="copiarAliasModal()" style="background:#f9fafb; border:1px solid #d0d5dd; color:#101828; margin-bottom:0;">
+
+      <button class="btn btn-copy" onclick="copiarAliasModal()">
         ❐ Copiar alias
       </button>
-      <p class="copied" id="msg-modal">✅ Alias copiado.</p>
+      <p class="copied" id="msg-modal">✅ Alias copiado: laensaladeria1</p>
+
+      <a class="btn btn-pay" href="https://www.mercadopago.com.ar" target="_blank" rel="noopener noreferrer" style="margin-bottom:0;">
+        ↗ Abrir Mercado Pago
+      </a>
     </div>
   </div>
 
