@@ -248,10 +248,9 @@
       <span id="totalTxt">$0</span>
     </div>
 
-    <button type="button" class="btn-ws" onclick="enviarPedidoWhatsApp()">
-      Enviar pedido por WhatsApp
+    <button type="button" class="btn-ws" onclick="compartirComprobante()">
+      Compartir comprobante por WhatsApp
     </button>
-    <div class="msg" id="errMsg"></div>
   </div>
 
   <script>
@@ -346,31 +345,8 @@
       }
     }
 
-    function enviarPedidoWhatsApp() {
-      const err = document.getElementById("errMsg");
-      const elegidos = TODOS.filter(p => cant[p.id] > 0);
-      if (!elegidos.length && cantCombo === 0) {
-        err.textContent = "Seleccioná al menos un producto o combo.";
-        return;
-      }
-      err.textContent = "";
-
-      const lineas = elegidos.map(p => `• ${cant[p.id]}x ${p.nombre} (${fmt(cant[p.id] * p.precio)})`);
-      if (cantCombo > 0) {
-        const ens = document.getElementById("combo-ensalada").value;
-        const rol = document.getElementById("combo-rollo").value;
-        lineas.push(`• ${cantCombo}x Combo (${ens} + ${rol}) (${fmt(cantCombo * 12000)})`);
-      }
-
-      const total = actualizarTotal();
-
-      const texto =
-        `Hola! Quiero hacer un pedido para retirar en La Ensaladería MDQ:\n\n` +
-        `${lineas.join("\n")}\n` +
-        `Total: ${fmt(total)}\n` +
-        `Alias: ${ALIAS}\n\n` +
-        `Por favor lleva el comprobante al local para saber que abonaste tu producto cuando vayas a retirarlo y recordanos cual elegiste, gracias! Esperemos que te guste.`;
-
+    function compartirComprobante() {
+      const texto = `Hola! Te comparto el comprobante de pago.`;
       window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
     }
 
