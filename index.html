@@ -222,16 +222,20 @@
       color: #fff; font-weight: 700; cursor: pointer; font-size: 0.86rem;
     }
 
-    .cartel-retiro {
+    .cartel-pasos {
       margin-top: 12px;
       background: #fff8e6;
       border: 1.5px solid #e6b84c;
       color: #5c4200;
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 13px 16px;
       font-size: 0.92rem;
-      line-height: 1.45;
+      line-height: 1.55;
       font-weight: 600;
+    }
+    .cartel-pasos ol {
+      padding-left: 18px;
+      margin: 0;
     }
 
     .total-bar {
@@ -239,37 +243,8 @@
       font-size: 1.18rem; font-weight: 800; padding-top: 12px; border-top: 1px solid var(--borde);
     }
 
-    .acciones-comprobante {
-      margin-top: 14px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .btn-galeria {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1.5px solid var(--verde);
-      background: #edf9f2;
-      color: var(--verde-oscuro);
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-galeria:hover {
-      background: #dcf3e6;
-    }
-
-    .archivo-info {
-      font-size: 0.84rem;
-      color: #4b6b5c;
-      text-align: center;
-      min-height: 18px;
-    }
-
     .btn-ws {
-      width: 100%; padding: 15px; border: none; border-radius: 14px;
+      margin-top: 14px; width: 100%; padding: 15px; border: none; border-radius: 14px;
       background: #16a34a; color: #fff; font-size: 1rem; font-weight: 800; cursor: pointer;
       box-shadow: 0 8px 18px rgba(22, 163, 74, 0.25);
     }
@@ -358,8 +333,12 @@
       </div>
       <div class="msg" id="copyMsg" style="text-align:left;margin-top:6px;min-height:0;"></div>
 
-      <div class="cartel-retiro" role="note">
-        Llevá el comprobante al local y avisá ahí mismo: "Ya pagué mi pedido, es una ensalada" (y deciles cuál elegiste). ¡Gracias, esperamos que te guste!
+      <div class="cartel-pasos" role="note">
+        <ol>
+          <li>Copiá el alias en tu app del banco o billetera virtual</li>
+          <li>Guardalo para cuando vayas al local (obligatoriamente)</li>
+          <li>(Opcional) Enviámelo por WhatsApp</li>
+        </ol>
       </div>
     </div>
 
@@ -368,23 +347,9 @@
       <span id="totalTxt">$0</span>
     </div>
 
-    <div class="acciones-comprobante">
-      <input
-        type="file"
-        id="inputComprobante"
-        accept="image/*"
-        style="display:none"
-        onchange="onComprobanteElegido(event)"
-      />
-      <button type="button" class="btn-galeria" onclick="abrirGaleria()">
-        Elegir comprobante de galería
-      </button>
-      <div class="archivo-info" id="archivoInfo"></div>
-
-      <button type="button" class="btn-ws" onclick="compartirComprobante()">
-        Compartir comprobante por WhatsApp
-      </button>
-    </div>
+    <button type="button" class="btn-ws" onclick="compartirComprobante()">
+      Compartir comprobante por WhatsApp
+    </button>
 
     <div class="cartel-fondo" role="alert">
       IMPORTANTE: ¡Solo podes retirar tu pedido si está pago! Por favor respetar este ítem para agilizar el proceso de compra.
@@ -394,7 +359,6 @@
   <script>
     const WHATSAPP_NUMERO = "5492284695564";
     const ALIAS = "laensaladeria1";
-    let archivoComprobante = null;
 
     const ENSALADAS = [
       { id: "ens-sc", nombre: "Ensalada Súper César", ingredientes: "Lechuga, huevo, jamón, crutons, queso sardo, salsa casera, pollo y aceitunas", precio: 7000, img: "ensalada super.jpeg" },
@@ -484,37 +448,8 @@
       }
     }
 
-    function abrirGaleria() {
-      document.getElementById("inputComprobante").click();
-    }
-
-    function onComprobanteElegido(event) {
-      const file = event.target.files && event.target.files[0];
-      archivoComprobante = file || null;
-      document.getElementById("archivoInfo").textContent = archivoComprobante
-        ? `Seleccionado: ${archivoComprobante.name}`
-        : "";
-    }
-
-    async function compartirComprobante() {
+    function compartirComprobante() {
       const texto = `Hola! Te comparto el comprobante de pago.`;
-      const info = document.getElementById("archivoInfo");
-
-      if (archivoComprobante && navigator.canShare && navigator.canShare({ files: [archivoComprobante] })) {
-        try {
-          await navigator.share({
-            text: texto,
-            files: [archivoComprobante]
-          });
-          return;
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
-        }
-      }
-
-      if (archivoComprobante) {
-        info.textContent = `Archivo "${archivoComprobante.name}" elegido. En WhatsApp tocá el clip/cámara para adjuntarlo.`;
-      }
       window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
     }
 
