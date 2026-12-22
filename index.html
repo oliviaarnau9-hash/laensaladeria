@@ -23,7 +23,6 @@
       overflow-x: hidden;
     }
 
-    /* Fondo con el logo suave */
     body::before {
       content: "";
       position: fixed;
@@ -39,8 +38,8 @@
 
     .card {
       width: 100%;
-      max-width: 390px;
-      background: rgba(255, 255, 255, 0.9);
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(0, 168, 89, 0.2);
       border-radius: 24px;
@@ -69,82 +68,146 @@
     .subtitle {
       font-size: 0.9rem;
       color: #4b6b5c;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       width: 100%;
       padding: 14px 16px;
       border-radius: 14px;
       border: none;
       font-size: 0.98rem;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-      margin-bottom: 12px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+      margin-bottom: 11px;
     }
 
     .btn:active {
       transform: scale(0.98);
     }
 
+    .btn-transfer {
+      background: #00a859;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(0, 168, 89, 0.25);
+    }
+
     .btn-mp {
       background: #009ee3;
       color: #ffffff;
-      box-shadow: 0 6px 16px rgba(0, 158, 227, 0.25);
+      box-shadow: 0 6px 16px rgba(0, 158, 227, 0.22);
     }
 
     .btn-ig {
-      background: linear-gradient(135deg, #00a859, #38c982);
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(0, 168, 89, 0.22);
-    }
-
-    .alias-box {
-      background: #edf9f2;
-      border: 1px dashed #00a859;
-      border-radius: 16px;
-      padding: 14px;
-      margin: 14px 0 18px;
-    }
-
-    .alias-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #2f6e51;
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .alias-value {
-      font-size: 1.12rem;
-      font-weight: 700;
+      background: #ffffff;
       color: #0b5d38;
-      margin-bottom: 10px;
-      word-break: break-all;
-    }
-
-    .btn-copy {
-      background: #00a859;
-      color: #ffffff;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
+      border: 1.5px solid #00a859;
       margin-bottom: 0;
     }
 
-    .copied-msg {
-      font-size: 0.82rem;
-      color: #008245;
-      margin-top: 8px;
-      min-height: 18px;
+    .status-msg {
+      min-height: 22px;
+      font-size: 0.85rem;
+      color: #0b5d38;
       font-weight: 600;
+      margin: 4px 0 12px;
+      line-height: 1.35;
+    }
+
+    /* Modal / selector de banco */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 35, 22, 0.55);
+      backdrop-filter: blur(3px);
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+      text-align: left;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0b5d38;
+    }
+
+    .close-btn {
+      background: #edf9f2;
+      color: #0b5d38;
+      border: none;
+      border-radius: 999px;
+      width: 32px;
+      height: 32px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-alias {
+      background: #edf9f2;
+      border: 1px dashed #00a859;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: #0b5d38;
+      margin-bottom: 14px;
+    }
+
+    .bank-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .bank-option {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #c7e8d5;
+      background: #f8fdf9;
+      color: #0b5d38;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .bank-option:hover {
+      background: #e3f5eb;
+    }
+
+    .modal-note {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #567063;
+      line-height: 1.35;
     }
   </style>
 </head>
@@ -152,9 +215,13 @@
   <main class="card">
     <img src="logo.png" alt="Logo La Ensaladería MDQ" class="logo-top" />
     <h1>La Ensaladería MDQ</h1>
-    <p class="subtitle">Elegí cómo querés abonar o seguinos</p>
+    <p class="subtitle">Elegí cómo querés abonar o ver el menú</p>
 
-    <!-- Link de pago personalizado (Tu Link) -->
+    <button type="button" class="btn btn-transfer" onclick="abrirTransferencia()">
+      Transferir
+    </button>
+    <div class="status-msg" id="statusMsg"></div>
+
     <a
       href="https://link.mercadopago.com.ar/laensaladeria1"
       target="_blank"
@@ -164,17 +231,6 @@
       Pagar con Mercado Pago
     </a>
 
-    <!-- Bloque para transferencia por alias -->
-    <div class="alias-box">
-      <div class="alias-label">Transferencia directa (sin comisión)</div>
-      <div class="alias-value" id="aliasText">laensaladeria1</div>
-      <button type="button" class="btn btn-copy" onclick="copiarAlias()">
-        Copiar alias
-      </button>
-      <div class="copied-msg" id="copiedMsg"></div>
-    </div>
-
-    <!-- Instagram -->
     <a
       href="https://www.instagram.com/laensaladeriamdq_/"
       target="_blank"
@@ -185,19 +241,88 @@
     </a>
   </main>
 
-  <script>
-    function copiarAlias() {
-      const alias = document.getElementById("aliasText").textContent;
-      const msg = document.getElementById("copiedMsg");
+  <div class="modal-backdrop" id="bankModal" onclick="cerrarSiFondo(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Elegí dónde transferir</div>
+        <button type="button" class="close-btn" onclick="cerrarModal()" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-alias" id="modalAliasText">
+        Alias copiado: <strong>laensaladeria1</strong>
+      </div>
 
-      navigator.clipboard.writeText(alias).then(() => {
-        msg.textContent = "¡Alias copiado! Pegalo en tu banco o billetera.";
-        setTimeout(() => {
-          msg.textContent = "";
-        }, 3000);
-      }).catch(() => {
-        msg.textContent = "Copiá manualmente: " + alias;
-      });
+      <div class="bank-list">
+        <button type="button" class="bank-option" onclick="irABanco('Cuenta DNI', 'cuentadni://', 'https://www.bancoprovincia.com.ar')">Cuenta DNI</button>
+        <button type="button" class="bank-option" onclick="irABanco('Santander', 'santander://', 'https://www.santander.com.ar')">Santander</button>
+        <button type="button" class="bank-option" onclick="irABanco('Naranja X', 'naranjax://', 'https://www.naranjax.com')">Naranja X</button>
+        <button type="button" class="bank-option" onclick="irABanco('Mercado Pago', 'mercadopago://home', 'https://www.mercadopago.com.ar')">Mercado Pago</button>
+        <button type="button" class="bank-option" onclick="irABanco('BBVA', 'bbva://', 'https://www.bbva.com.ar')">BBVA</button>
+        <button type="button" class="bank-option" onclick="irABanco('MODO', 'modo://', 'https://www.modo.com.ar')">MODO</button>
+        <button type="button" class="bank-option" onclick="irABanco('Galicia', 'bancogalicia://', 'https://www.galicia.ar')">Galicia</button>
+        <button type="button" class="bank-option" onclick="irABanco('Brubank', 'brubank://', 'https://www.brubank.com')">Brubank</button>
+        <button type="button" class="bank-option" onclick="irABanco('Banco Nación', 'bna://', 'https://www.bna.com.ar')">Banco Nación</button>
+      </div>
+
+      <p class="modal-note">
+        Si tu app no abre sola desde Instagram o el navegador, pegá <strong>laensaladeria1</strong> en “Transferir por alias”.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const ALIAS = "laensaladeria1";
+
+    async function copiarAlias() {
+      try {
+        await navigator.clipboard.writeText(ALIAS);
+        return true;
+      } catch {
+        const input = document.createElement("input");
+        input.value = ALIAS;
+        document.body.appendChild(input);
+        input.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(input);
+        return ok;
+      }
+    }
+
+    async function abrirTransferencia() {
+      const ok = await copiarAlias();
+      const status = document.getElementById("statusMsg");
+      const aliasBox = document.getElementById("modalAliasText");
+
+      status.textContent = ok
+        ? `Alias "${ALIAS}" copiado. Elegí tu banco o billetera.`
+        : `Copiá "${ALIAS}" y elegí tu banco o billetera.`;
+
+      aliasBox.innerHTML = ok
+        ? `Alias copiado: <strong>${ALIAS}</strong>`
+        : `Alias para copiar: <strong>${ALIAS}</strong>`;
+
+      document.getElementById("bankModal").classList.add("open");
+    }
+
+    function cerrarModal() {
+      document.getElementById("bankModal").classList.remove("open");
+    }
+
+    function cerrarSiFondo(e) {
+      if (e.target.id === "bankModal") cerrarModal();
+    }
+
+    function irABanco(nombre, appScheme, fallbackUrl) {
+      const status = document.getElementById("statusMsg");
+      status.textContent = `Abriendo ${nombre}... Pegá "${ALIAS}" al transferir.`;
+
+      const inicio = Date.now();
+      window.location.href = appScheme;
+
+      setTimeout(() => {
+        if (document.visibilityState === "visible" && Date.now() - inicio < 1800) {
+          window.open(fallbackUrl, "_blank", "noopener,noreferrer");
+        }
+      }, 1100);
     }
   </script>
 </body>
