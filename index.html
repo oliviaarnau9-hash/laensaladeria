@@ -130,8 +130,26 @@
       border: 1.5px solid var(--verde);
       border-radius: 16px;
       background: #edf9f2;
-      padding: 14px;
+      overflow: hidden;
       margin-bottom: 14px;
+    }
+
+    .combo-img {
+      display: block;
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      background: #dff4e8;
+    }
+
+    .combo-content { padding: 14px; }
+
+    .combo-note {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #2f6e51;
+      font-weight: 600;
+      line-height: 1.38;
     }
 
     .combo-selects {
@@ -189,6 +207,19 @@
       box-shadow: 0 8px 18px rgba(22, 163, 74, 0.25);
     }
 
+    .cartel-fondo {
+      margin-top: 16px;
+      background: #fff1f2;
+      border: 1.5px solid #e11d48;
+      color: #881337;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      font-weight: 700;
+      text-align: center;
+    }
+
     .msg { text-align: center; font-size: 0.84rem; font-weight: 700; margin-top: 8px; min-height: 20px; }
   </style>
 </head>
@@ -208,19 +239,30 @@
 
     <div class="cat-title">Combo ($12.000)</div>
     <div class="combo-box">
-      <div class="card-top">
-        <span class="item-title">Combo Ensalada + Rollo</span>
-        <span class="item-price">$12.000</span>
-      </div>
-      <div class="combo-selects">
-        <select id="combo-ensalada"></select>
-        <select id="combo-rollo"></select>
-      </div>
-      <div class="card-foot" style="justify-content:flex-end;">
-        <div class="qty">
-          <button type="button" onclick="cambiarCombo(-1)">−</button>
-          <span id="c-combo">0</span>
-          <button type="button" onclick="cambiarCombo(1)">+</button>
+      <img
+        src="combo.jpeg"
+        alt="Combo Ensalada y Rollo"
+        class="combo-img"
+        onerror="this.style.display='none'"
+      />
+      <div class="combo-content">
+        <div class="card-top">
+          <span class="item-title">Combo Ensalada + Rollo</span>
+          <span class="item-price">$12.000</span>
+        </div>
+        <p class="combo-note">
+          Combo a elección: cuando vayas al local, avisanos qué ensalada y cuál rollo elegís.
+        </p>
+        <div class="combo-selects">
+          <select id="combo-ensalada"></select>
+          <select id="combo-rollo"></select>
+        </div>
+        <div class="card-foot" style="justify-content:flex-end;">
+          <div class="qty">
+            <button type="button" onclick="cambiarCombo(-1)">−</button>
+            <span id="c-combo">0</span>
+            <button type="button" onclick="cambiarCombo(1)">+</button>
+          </div>
         </div>
       </div>
     </div>
@@ -251,6 +293,10 @@
     <button type="button" class="btn-ws" onclick="compartirComprobante()">
       Compartir comprobante por WhatsApp
     </button>
+
+    <div class="cartel-fondo" role="alert">
+      IMPORTANTE: ¡Solo podes retirar tu pedido si está pago! Por favor respetar este ítem para agilizar el proceso de compra.
+    </div>
   </div>
 
   <script>
