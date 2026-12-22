@@ -18,7 +18,7 @@
       min-height: 100vh;
       background: var(--fondo);
       color: var(--verde-oscuro);
-      padding: 20px 14px 54px;
+      padding: 20px 12px 54px;
       position: relative;
     }
 
@@ -35,12 +35,12 @@
     .wrap {
       position: relative;
       z-index: 1;
-      max-width: 560px;
+      max-width: 720px;
       margin: 0 auto;
       background: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--borde);
       border-radius: 24px;
-      padding: 24px 16px;
+      padding: 24px 14px;
       box-shadow: 0 12px 30px rgba(0, 120, 65, 0.1);
     }
 
@@ -58,18 +58,25 @@
       border-bottom: 1px solid var(--borde); padding-bottom: 6px;
     }
 
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
     .card-item {
       border: 1px solid var(--borde);
       border-radius: 16px;
       background: #f9fdfb;
       overflow: hidden;
-      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
     }
 
     .card-item img {
       display: block;
       width: 100%;
-      height: 210px;
+      height: 160px;
       object-fit: cover;
       background: #edf9f2;
     }
@@ -78,31 +85,46 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 120px;
+      height: 160px;
       background: #edf9f2;
       color: #4b6b5c;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 600;
+      text-align: center;
+      padding: 8px;
     }
 
-    .card-body { padding: 12px 14px; }
-    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .item-title { font-size: 1.02rem; font-weight: 800; color: var(--verde-oscuro); }
-    .item-price { font-size: 0.98rem; font-weight: 800; color: var(--verde); white-space: nowrap; }
-    .item-desc { font-size: 0.85rem; color: #4b6b5c; margin-top: 5px; line-height: 1.38; }
+    .card-body {
+      padding: 10px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .item-title { font-size: 0.92rem; font-weight: 800; color: var(--verde-oscuro); line-height: 1.25; }
+    .item-price { font-size: 0.9rem; font-weight: 800; color: var(--verde); white-space: nowrap; }
+    .item-desc { font-size: 0.78rem; color: #4b6b5c; margin-top: 6px; line-height: 1.35; flex: 1; }
 
     .card-foot {
       margin-top: 10px;
       display: flex;
-      justify-content: flex-end;
+      justify-content: center;
     }
 
     .qty { display: flex; align-items: center; gap: 8px; }
     .qty button {
-      width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--verde);
-      background: #fff; color: var(--verde-oscuro); font-size: 1.15rem; font-weight: 700; cursor: pointer;
+      width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--verde);
+      background: #fff; color: var(--verde-oscuro); font-size: 1.1rem; font-weight: 700; cursor: pointer;
     }
-    .qty span { min-width: 22px; text-align: center; font-weight: 800; }
+    .qty span { min-width: 20px; text-align: center; font-weight: 800; font-size: 0.95rem; }
 
     .combo-box {
       border: 1.5px solid var(--verde);
@@ -114,9 +136,13 @@
 
     .combo-selects {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin: 10px 0;
+    }
+
+    @media (max-width: 480px) {
+      .combo-selects { grid-template-columns: 1fr; }
     }
 
     .combo-selects select {
@@ -126,14 +152,7 @@
       border: 1px solid var(--borde);
       background: #fff;
       color: var(--verde-oscuro);
-      font-size: 0.9rem;
-    }
-
-    .field { margin-top: 14px; }
-    .field label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; }
-    .field input {
-      width: 100%; padding: 11px 12px; border-radius: 12px;
-      border: 1px solid var(--borde); background: #fff; font-size: 0.92rem;
+      font-size: 0.88rem;
     }
 
     .box-pago {
@@ -147,9 +166,16 @@
       color: #fff; font-weight: 700; cursor: pointer; font-size: 0.86rem;
     }
 
-    .aviso-comprobante {
-      margin-top: 12px; background: #fff8e6; border: 1px solid #f0c969;
-      color: #6b4e00; border-radius: 12px; padding: 11px 12px; font-size: 0.86rem; line-height: 1.4;
+    .cartel-retiro {
+      margin-top: 12px;
+      background: #fff8e6;
+      border: 1.5px solid #e6b84c;
+      color: #5c4200;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      font-weight: 600;
     }
 
     .total-bar {
@@ -175,10 +201,10 @@
     </div>
 
     <div class="cat-title">Ensaladas ($7.000)</div>
-    <div id="lista-ensaladas"></div>
+    <div id="lista-ensaladas" class="grid-2"></div>
 
     <div class="cat-title">Rollos ($6.000)</div>
-    <div id="lista-rollos"></div>
+    <div id="lista-rollos" class="grid-2"></div>
 
     <div class="cat-title">Combo ($12.000)</div>
     <div class="combo-box">
@@ -190,7 +216,7 @@
         <select id="combo-ensalada"></select>
         <select id="combo-rollo"></select>
       </div>
-      <div class="card-foot">
+      <div class="card-foot" style="justify-content:flex-end;">
         <div class="qty">
           <button type="button" onclick="cambiarCombo(-1)">−</button>
           <span id="c-combo">0</span>
@@ -200,17 +226,7 @@
     </div>
 
     <div class="cat-title">Ensalada de fruta ($4.000)</div>
-    <div id="lista-frutas"></div>
-
-    <div class="field">
-      <label for="clienteNombre">Tu nombre y horario de retiro</label>
-      <input id="clienteNombre" type="text" placeholder="Ej: Lucía — retiro 13:15" />
-    </div>
-
-    <div class="field">
-      <label for="aclaraciones">Aclaraciones (opcional)</label>
-      <input id="aclaraciones" type="text" placeholder="Ej: salsa aparte, sin aceitunas" />
-    </div>
+    <div id="lista-frutas" class="grid-2"></div>
 
     <div class="box-pago">
       <div class="alias-row">
@@ -222,8 +238,8 @@
       </div>
       <div class="msg" id="copyMsg" style="text-align:left;margin-top:6px;min-height:0;"></div>
 
-      <div class="aviso-comprobante">
-        <strong>Importante:</strong> tocá el botón de abajo para abrir WhatsApp con tu pedido y <strong>enviá el comprobante de transferencia</strong> para que preparen tu retiro.
+      <div class="cartel-retiro" role="note">
+        Por favor lleva el comprobante al local para saber que abonaste tu producto cuando vayas a retirarlo y recordanos cual elegiste, gracias! Esperemos que te guste.
       </div>
     </div>
 
@@ -233,28 +249,28 @@
     </div>
 
     <button type="button" class="btn-ws" onclick="enviarPedidoWhatsApp()">
-      Enviar comprobante y pedido por WhatsApp
+      Enviar pedido por WhatsApp
     </button>
     <div class="msg" id="errMsg"></div>
   </div>
 
   <script>
-    const WHATSAPP_NUMERO = "5492230000000"; // Reemplazar por el número del local
+    const WHATSAPP_NUMERO = "5492284695564";
     const ALIAS = "laensaladeria1";
 
     const ENSALADAS = [
-      { id: "ens-sc", nombre: "Ensalada Súper César", ingredientes: "Lechuga, huevo, jamón, crutons, queso sardo, salsa casera, pollo y aceitunas", precio: 7000, img: "ensalada-super-cesar.jpg" },
-      { id: "ens-1", nombre: "Ensalada 1", ingredientes: "Tomate, queso sardo, huevo, lechuga, pollo, arroz, mix de semillas, crutons y salsa casera", precio: 7000, img: "ensalada-1.jpg" },
-      { id: "ens-2", nombre: "Ensalada 2", ingredientes: "Lechuga, huevo, queso sardo, crutons, tomate, arvejas, salsa casera y lentejas", precio: 7000, img: "ensalada-2.jpg" },
-      { id: "ens-3", nombre: "Ensalada 3", ingredientes: "Zanahoria, lechuga, queso sardo, pollo, huevo, crutons, salsa casera y tomate", precio: 7000, img: "ensalada-3.jpg" },
-      { id: "ens-4", nombre: "Ensalada 4", ingredientes: "Lechuga, tomate, queso sardo, crutons, huevo, salsa casera, jamón y atún", precio: 7000, img: "ensalada-4.jpg" },
-      { id: "ens-5", nombre: "Ensalada 5", ingredientes: "Palta, tomate, queso sardo, arroz, crutons, salsa casera, lechuga y huevo", precio: 7000, img: "ensalada-5.jpg" }
+      { id: "ens-sc", nombre: "Ensalada Súper César", ingredientes: "Lechuga, huevo, jamón, crutons, queso sardo, salsa casera, pollo y aceitunas", precio: 7000, img: "ensalada super.jpeg" },
+      { id: "ens-1", nombre: "Ensalada 1", ingredientes: "Tomate, queso sardo, huevo, lechuga, pollo, arroz, mix de semillas, crutons y salsa casera", precio: 7000, img: "ensalada 1 (2).jpeg" },
+      { id: "ens-2", nombre: "Ensalada 2", ingredientes: "Lechuga, huevo, queso sardo, crutons, tomate, arvejas, salsa casera y lentejas", precio: 7000, img: "ensalada 2.jpeg" },
+      { id: "ens-3", nombre: "Ensalada 3", ingredientes: "Zanahoria, lechuga, queso sardo, pollo, huevo, crutons, salsa casera y tomate", precio: 7000, img: "ensalada 3 (2).jpeg" },
+      { id: "ens-4", nombre: "Ensalada 4", ingredientes: "Lechuga, tomate, queso sardo, crutons, huevo, salsa casera, jamón y atún", precio: 7000, img: "ensalada 4 (2).jpeg" },
+      { id: "ens-5", nombre: "Ensalada 5", ingredientes: "Palta, tomate, queso sardo, arroz, crutons, salsa casera, lechuga y huevo", precio: 7000, img: "ensalada 5 (2).jpeg" }
     ];
 
     const ROLLOS = [
-      { id: "rollo-1", nombre: "Rollo 1", ingredientes: "Lechuga, arroz, palta, huevo revuelto, tomate y queso", precio: 6000, img: "rollo-1.jpg" },
-      { id: "rollo-2", nombre: "Rollo 2", ingredientes: "Lomo, lechuga, cebolla, morrón, queso y huevo", precio: 6000, img: "rollo-2.jpg" },
-      { id: "rollo-3", nombre: "Rollo 3", ingredientes: "Pollo crispy en tiritas, huevo, queso, lechuga, aceitunas y jamón", precio: 6000, img: "rollo-3.jpg" }
+      { id: "rollo-1", nombre: "Rollo 1", ingredientes: "Lechuga, arroz, palta, huevo revuelto, tomate y queso", precio: 6000, img: "rollo 1.jpeg" },
+      { id: "rollo-2", nombre: "Rollo 2", ingredientes: "Lomo, lechuga, cebolla, morrón, queso y huevo", precio: 6000, img: "rollo 2.jpeg" },
+      { id: "rollo-3", nombre: "Rollo 3", ingredientes: "Pollo crispy en tiritas, huevo, queso, lechuga, aceitunas y jamón", precio: 6000, img: "rollo 3.jpeg" }
     ];
 
     const FRUTAS = [
@@ -347,17 +363,13 @@
       }
 
       const total = actualizarTotal();
-      const cliente = document.getElementById("clienteNombre").value.trim() || "No especificado";
-      const acl = document.getElementById("aclaraciones").value.trim();
 
       const texto =
         `Hola! Quiero hacer un pedido para retirar en La Ensaladería MDQ:\n\n` +
         `${lineas.join("\n")}\n` +
         `Total: ${fmt(total)}\n` +
-        `Retiro: ${cliente}\n` +
-        (acl ? `Aclaraciones: ${acl}\n` : "") +
         `Alias: ${ALIAS}\n\n` +
-        `Adjunto el comprobante de pago.`;
+        `Por favor lleva el comprobante al local para saber que abonaste tu producto cuando vayas a retirarlo y recordanos cual elegiste, gracias! Esperemos que te guste.`;
 
       window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
     }
