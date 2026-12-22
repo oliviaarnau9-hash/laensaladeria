@@ -3,327 +3,370 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>La Ensaladería MDQ | Pagos y Redes</title>
+  <title>La Ensaladería MDQ | Pedidos para retirar</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    :root {
+      --verde: #00a859;
+      --verde-oscuro: #0b5d38;
+      --fondo: #f4fbf7;
+      --borde: #cde8d8;
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 
     body {
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      background: var(--fondo);
+      color: var(--verde-oscuro);
+      padding: 20px 14px 54px;
       position: relative;
-      background-color: #f4fbf7;
-      overflow-x: hidden;
     }
 
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background-image: url("logo.png");
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: 85%;
-      opacity: 0.14;
-      z-index: -1;
+      background: url("logo.png") center / 82% no-repeat;
+      opacity: 0.11;
       pointer-events: none;
+      z-index: 0;
     }
 
-    .card {
-      width: 100%;
-      max-width: 400px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(0, 168, 89, 0.2);
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--borde);
       border-radius: 24px;
-      padding: 28px 22px;
-      box-shadow: 0 12px 30px rgba(0, 120, 65, 0.12);
-      text-align: center;
+      padding: 24px 16px;
+      box-shadow: 0 12px 30px rgba(0, 120, 65, 0.1);
     }
 
-    .logo-top {
-      width: 104px;
-      height: 104px;
-      object-fit: contain;
-      border-radius: 50%;
-      background: #ffffff;
-      padding: 6px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(0, 168, 89, 0.18);
+    .header { text-align: center; margin-bottom: 18px; }
+    .header img {
+      width: 88px; height: 88px; border-radius: 50%; object-fit: contain;
+      background: #fff; padding: 5px; box-shadow: 0 4px 12px rgba(0, 168, 89, 0.16);
+      margin-bottom: 10px;
+    }
+    .header p { color: #4b6b5c; font-size: 0.9rem; margin-top: 4px; }
+
+    .cat-title {
+      font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--verde); font-weight: 800; margin: 22px 0 10px;
+      border-bottom: 1px solid var(--borde); padding-bottom: 6px;
     }
 
-    h1 {
-      font-size: 1.35rem;
-      color: #0b5d38;
-      margin-bottom: 4px;
-    }
-
-    .subtitle {
-      font-size: 0.9rem;
-      color: #4b6b5c;
-      margin-bottom: 20px;
-    }
-
-    .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: none;
-      font-size: 0.98rem;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.1s ease, opacity 0.15s ease;
-      margin-bottom: 11px;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-transfer {
-      background: #00a859;
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(0, 168, 89, 0.25);
-    }
-
-    .btn-mp {
-      background: #009ee3;
-      color: #ffffff;
-      box-shadow: 0 6px 16px rgba(0, 158, 227, 0.22);
-    }
-
-    .btn-ig {
-      background: #ffffff;
-      color: #0b5d38;
-      border: 1.5px solid #00a859;
-      margin-bottom: 0;
-    }
-
-    .status-msg {
-      min-height: 22px;
-      font-size: 0.85rem;
-      color: #0b5d38;
-      font-weight: 600;
-      margin: 4px 0 12px;
-      line-height: 1.35;
-    }
-
-    /* Modal / selector de banco */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(8, 35, 22, 0.55);
-      backdrop-filter: blur(3px);
-      align-items: flex-end;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 420px;
-      background: #ffffff;
-      border-radius: 22px;
-      padding: 20px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
-      text-align: left;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .modal-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: #0b5d38;
-    }
-
-    .close-btn {
-      background: #edf9f2;
-      color: #0b5d38;
-      border: none;
-      border-radius: 999px;
-      width: 32px;
-      height: 32px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .modal-alias {
-      background: #edf9f2;
-      border: 1px dashed #00a859;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      color: #0b5d38;
+    .card-item {
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      background: #f9fdfb;
+      overflow: hidden;
       margin-bottom: 14px;
     }
 
-    .bank-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
+    .card-item img {
+      display: block;
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: #edf9f2;
     }
 
-    .bank-option {
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid #c7e8d5;
-      background: #f8fdf9;
-      color: #0b5d38;
-      font-size: 0.9rem;
+    .img-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 120px;
+      background: #edf9f2;
+      color: #4b6b5c;
+      font-size: 0.88rem;
       font-weight: 600;
-      cursor: pointer;
-      text-align: left;
     }
 
-    .bank-option:hover {
-      background: #e3f5eb;
+    .card-body { padding: 12px 14px; }
+    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .item-title { font-size: 1.02rem; font-weight: 800; color: var(--verde-oscuro); }
+    .item-price { font-size: 0.98rem; font-weight: 800; color: var(--verde); white-space: nowrap; }
+    .item-desc { font-size: 0.85rem; color: #4b6b5c; margin-top: 5px; line-height: 1.38; }
+
+    .card-foot {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
     }
 
-    .modal-note {
-      margin-top: 12px;
-      font-size: 0.78rem;
-      color: #567063;
-      line-height: 1.35;
+    .qty { display: flex; align-items: center; gap: 8px; }
+    .qty button {
+      width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--verde);
+      background: #fff; color: var(--verde-oscuro); font-size: 1.15rem; font-weight: 700; cursor: pointer;
     }
+    .qty span { min-width: 22px; text-align: center; font-weight: 800; }
+
+    .combo-box {
+      border: 1.5px solid var(--verde);
+      border-radius: 16px;
+      background: #edf9f2;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .combo-selects {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .combo-selects select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--borde);
+      background: #fff;
+      color: var(--verde-oscuro);
+      font-size: 0.9rem;
+    }
+
+    .field { margin-top: 14px; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; }
+    .field input {
+      width: 100%; padding: 11px 12px; border-radius: 12px;
+      border: 1px solid var(--borde); background: #fff; font-size: 0.92rem;
+    }
+
+    .box-pago {
+      margin-top: 18px; background: #edf9f2; border: 1px dashed var(--verde);
+      border-radius: 16px; padding: 14px;
+    }
+    .alias-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .alias-row strong { font-size: 1.08rem; }
+    .btn-mini {
+      padding: 9px 13px; border-radius: 10px; border: none; background: var(--verde);
+      color: #fff; font-weight: 700; cursor: pointer; font-size: 0.86rem;
+    }
+
+    .aviso-comprobante {
+      margin-top: 12px; background: #fff8e6; border: 1px solid #f0c969;
+      color: #6b4e00; border-radius: 12px; padding: 11px 12px; font-size: 0.86rem; line-height: 1.4;
+    }
+
+    .total-bar {
+      margin-top: 18px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 1.18rem; font-weight: 800; padding-top: 12px; border-top: 1px solid var(--borde);
+    }
+
+    .btn-ws {
+      margin-top: 14px; width: 100%; padding: 15px; border: none; border-radius: 14px;
+      background: #16a34a; color: #fff; font-size: 1rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.25);
+    }
+
+    .msg { text-align: center; font-size: 0.84rem; font-weight: 700; margin-top: 8px; min-height: 20px; }
   </style>
 </head>
 <body>
-  <main class="card">
-    <img src="logo.png" alt="Logo La Ensaladería MDQ" class="logo-top" />
-    <h1>La Ensaladería MDQ</h1>
-    <p class="subtitle">Elegí cómo querés abonar o ver el menú</p>
-
-    <button type="button" class="btn btn-transfer" onclick="abrirTransferencia()">
-      Transferir
-    </button>
-    <div class="status-msg" id="statusMsg"></div>
-
-    <a
-      href="https://link.mercadopago.com.ar/laensaladeria1"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn btn-mp"
-    >
-      Pagar con Mercado Pago
-    </a>
-
-    <a
-      href="https://www.instagram.com/laensaladeriamdq_/"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn btn-ig"
-    >
-      Ver menú en Instagram
-    </a>
-  </main>
-
-  <div class="modal-backdrop" id="bankModal" onclick="cerrarSiFondo(event)">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-head">
-        <div class="modal-title" id="modalTitle">Elegí dónde transferir</div>
-        <button type="button" class="close-btn" onclick="cerrarModal()" aria-label="Cerrar">✕</button>
-      </div>
-      <div class="modal-alias" id="modalAliasText">
-        Alias copiado: <strong>laensaladeria1</strong>
-      </div>
-
-      <div class="bank-list">
-        <button type="button" class="bank-option" onclick="irABanco('Cuenta DNI', 'cuentadni://', 'https://www.bancoprovincia.com.ar')">Cuenta DNI</button>
-        <button type="button" class="bank-option" onclick="irABanco('Santander', 'santander://', 'https://www.santander.com.ar')">Santander</button>
-        <button type="button" class="bank-option" onclick="irABanco('Naranja X', 'naranjax://', 'https://www.naranjax.com')">Naranja X</button>
-        <button type="button" class="bank-option" onclick="irABanco('Mercado Pago', 'mercadopago://home', 'https://www.mercadopago.com.ar')">Mercado Pago</button>
-        <button type="button" class="bank-option" onclick="irABanco('BBVA', 'bbva://', 'https://www.bbva.com.ar')">BBVA</button>
-        <button type="button" class="bank-option" onclick="irABanco('MODO', 'modo://', 'https://www.modo.com.ar')">MODO</button>
-        <button type="button" class="bank-option" onclick="irABanco('Galicia', 'bancogalicia://', 'https://www.galicia.ar')">Galicia</button>
-        <button type="button" class="bank-option" onclick="irABanco('Brubank', 'brubank://', 'https://www.brubank.com')">Brubank</button>
-        <button type="button" class="bank-option" onclick="irABanco('Banco Nación', 'bna://', 'https://www.bna.com.ar')">Banco Nación</button>
-      </div>
-
-      <p class="modal-note">
-        Si tu app no abre sola desde Instagram o el navegador, pegá <strong>laensaladeria1</strong> en “Transferir por alias”.
-      </p>
+  <div class="wrap">
+    <div class="header">
+      <img src="logo.png" alt="La Ensaladería MDQ" />
+      <h1>La Ensaladería MDQ</h1>
+      <p>Elegí tu pedido, transferí y pasá a retirar por el local</p>
     </div>
+
+    <div class="cat-title">Ensaladas ($7.000)</div>
+    <div id="lista-ensaladas"></div>
+
+    <div class="cat-title">Rollos ($6.000)</div>
+    <div id="lista-rollos"></div>
+
+    <div class="cat-title">Combo ($12.000)</div>
+    <div class="combo-box">
+      <div class="card-top">
+        <span class="item-title">Combo Ensalada + Rollo</span>
+        <span class="item-price">$12.000</span>
+      </div>
+      <div class="combo-selects">
+        <select id="combo-ensalada"></select>
+        <select id="combo-rollo"></select>
+      </div>
+      <div class="card-foot">
+        <div class="qty">
+          <button type="button" onclick="cambiarCombo(-1)">−</button>
+          <span id="c-combo">0</span>
+          <button type="button" onclick="cambiarCombo(1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-title">Ensalada de fruta ($4.000)</div>
+    <div id="lista-frutas"></div>
+
+    <div class="field">
+      <label for="clienteNombre">Tu nombre y horario de retiro</label>
+      <input id="clienteNombre" type="text" placeholder="Ej: Lucía — retiro 13:15" />
+    </div>
+
+    <div class="field">
+      <label for="aclaraciones">Aclaraciones (opcional)</label>
+      <input id="aclaraciones" type="text" placeholder="Ej: salsa aparte, sin aceitunas" />
+    </div>
+
+    <div class="box-pago">
+      <div class="alias-row">
+        <div>
+          <div style="font-size:0.78rem;font-weight:700;color:#2f6e51;">ALIAS PARA TRANSFERIR</div>
+          <strong id="aliasVal">laensaladeria1</strong>
+        </div>
+        <button type="button" class="btn-mini" onclick="copiarAlias()">Copiar alias</button>
+      </div>
+      <div class="msg" id="copyMsg" style="text-align:left;margin-top:6px;min-height:0;"></div>
+
+      <div class="aviso-comprobante">
+        <strong>Importante:</strong> tocá el botón de abajo para abrir WhatsApp con tu pedido y <strong>enviá el comprobante de transferencia</strong> para que preparen tu retiro.
+      </div>
+    </div>
+
+    <div class="total-bar">
+      <span>Total estimado</span>
+      <span id="totalTxt">$0</span>
+    </div>
+
+    <button type="button" class="btn-ws" onclick="enviarPedidoWhatsApp()">
+      Enviar comprobante y pedido por WhatsApp
+    </button>
+    <div class="msg" id="errMsg"></div>
   </div>
 
   <script>
+    const WHATSAPP_NUMERO = "5492230000000"; // Reemplazar por el número del local
     const ALIAS = "laensaladeria1";
 
+    const ENSALADAS = [
+      { id: "ens-sc", nombre: "Ensalada Súper César", ingredientes: "Lechuga, huevo, jamón, crutons, queso sardo, salsa casera, pollo y aceitunas", precio: 7000, img: "ensalada-super-cesar.jpg" },
+      { id: "ens-1", nombre: "Ensalada 1", ingredientes: "Tomate, queso sardo, huevo, lechuga, pollo, arroz, mix de semillas, crutons y salsa casera", precio: 7000, img: "ensalada-1.jpg" },
+      { id: "ens-2", nombre: "Ensalada 2", ingredientes: "Lechuga, huevo, queso sardo, crutons, tomate, arvejas, salsa casera y lentejas", precio: 7000, img: "ensalada-2.jpg" },
+      { id: "ens-3", nombre: "Ensalada 3", ingredientes: "Zanahoria, lechuga, queso sardo, pollo, huevo, crutons, salsa casera y tomate", precio: 7000, img: "ensalada-3.jpg" },
+      { id: "ens-4", nombre: "Ensalada 4", ingredientes: "Lechuga, tomate, queso sardo, crutons, huevo, salsa casera, jamón y atún", precio: 7000, img: "ensalada-4.jpg" },
+      { id: "ens-5", nombre: "Ensalada 5", ingredientes: "Palta, tomate, queso sardo, arroz, crutons, salsa casera, lechuga y huevo", precio: 7000, img: "ensalada-5.jpg" }
+    ];
+
+    const ROLLOS = [
+      { id: "rollo-1", nombre: "Rollo 1", ingredientes: "Lechuga, arroz, palta, huevo revuelto, tomate y queso", precio: 6000, img: "rollo-1.jpg" },
+      { id: "rollo-2", nombre: "Rollo 2", ingredientes: "Lomo, lechuga, cebolla, morrón, queso y huevo", precio: 6000, img: "rollo-2.jpg" },
+      { id: "rollo-3", nombre: "Rollo 3", ingredientes: "Pollo crispy en tiritas, huevo, queso, lechuga, aceitunas y jamón", precio: 6000, img: "rollo-3.jpg" }
+    ];
+
+    const FRUTAS = [
+      { id: "fruta-1", nombre: "Ensalada de fruta", ingredientes: "Frutas frescas de estación", precio: 4000, img: "" }
+    ];
+
+    const TODOS = [...ENSALADAS, ...ROLLOS, ...FRUTAS];
+    const cant = {};
+    TODOS.forEach(p => cant[p.id] = 0);
+    let cantCombo = 0;
+
+    const fmt = n => "$" + n.toLocaleString("es-AR");
+
+    function renderCards(items, targetId) {
+      const el = document.getElementById(targetId);
+      el.innerHTML = items.map(p => `
+        <article class="card-item">
+          ${p.img
+            ? `<img src="${p.img}" alt="${p.nombre}" loading="lazy" />`
+            : `<div class="img-placeholder">Foto próximamente</div>`
+          }
+          <div class="card-body">
+            <div class="card-top">
+              <span class="item-title">${p.nombre}</span>
+              <span class="item-price">${fmt(p.precio)}</span>
+            </div>
+            <p class="item-desc"><strong>Ingredientes:</strong> ${p.ingredientes}</p>
+            <div class="card-foot">
+              <div class="qty">
+                <button type="button" onclick="cambiar('${p.id}', -1)">−</button>
+                <span id="c-${p.id}">${cant[p.id]}</span>
+                <button type="button" onclick="cambiar('${p.id}', 1)">+</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderCombos() {
+      document.getElementById("combo-ensalada").innerHTML =
+        ENSALADAS.map(e => `<option value="${e.nombre}">${e.nombre}</option>`).join("");
+      document.getElementById("combo-rollo").innerHTML =
+        ROLLOS.map(r => `<option value="${r.nombre}">${r.nombre}</option>`).join("");
+    }
+
+    function cambiar(id, delta) {
+      cant[id] = Math.max(0, cant[id] + delta);
+      document.getElementById("c-" + id).textContent = cant[id];
+      actualizarTotal();
+    }
+
+    function cambiarCombo(delta) {
+      cantCombo = Math.max(0, cantCombo + delta);
+      document.getElementById("c-combo").textContent = cantCombo;
+      actualizarTotal();
+    }
+
+    function actualizarTotal() {
+      const base = TODOS.reduce((acc, p) => acc + cant[p.id] * p.precio, 0);
+      const total = base + cantCombo * 12000;
+      document.getElementById("totalTxt").textContent = fmt(total);
+      return total;
+    }
+
     async function copiarAlias() {
+      const msg = document.getElementById("copyMsg");
       try {
         await navigator.clipboard.writeText(ALIAS);
-        return true;
+        msg.textContent = "Alias copiado.";
       } catch {
-        const input = document.createElement("input");
-        input.value = ALIAS;
-        document.body.appendChild(input);
-        input.select();
-        const ok = document.execCommand("copy");
-        document.body.removeChild(input);
-        return ok;
+        msg.textContent = "Copiá manualmente: " + ALIAS;
       }
     }
 
-    async function abrirTransferencia() {
-      const ok = await copiarAlias();
-      const status = document.getElementById("statusMsg");
-      const aliasBox = document.getElementById("modalAliasText");
+    function enviarPedidoWhatsApp() {
+      const err = document.getElementById("errMsg");
+      const elegidos = TODOS.filter(p => cant[p.id] > 0);
+      if (!elegidos.length && cantCombo === 0) {
+        err.textContent = "Seleccioná al menos un producto o combo.";
+        return;
+      }
+      err.textContent = "";
 
-      status.textContent = ok
-        ? `Alias "${ALIAS}" copiado. Elegí tu banco o billetera.`
-        : `Copiá "${ALIAS}" y elegí tu banco o billetera.`;
+      const lineas = elegidos.map(p => `• ${cant[p.id]}x ${p.nombre} (${fmt(cant[p.id] * p.precio)})`);
+      if (cantCombo > 0) {
+        const ens = document.getElementById("combo-ensalada").value;
+        const rol = document.getElementById("combo-rollo").value;
+        lineas.push(`• ${cantCombo}x Combo (${ens} + ${rol}) (${fmt(cantCombo * 12000)})`);
+      }
 
-      aliasBox.innerHTML = ok
-        ? `Alias copiado: <strong>${ALIAS}</strong>`
-        : `Alias para copiar: <strong>${ALIAS}</strong>`;
+      const total = actualizarTotal();
+      const cliente = document.getElementById("clienteNombre").value.trim() || "No especificado";
+      const acl = document.getElementById("aclaraciones").value.trim();
 
-      document.getElementById("bankModal").classList.add("open");
+      const texto =
+        `Hola! Quiero hacer un pedido para retirar en La Ensaladería MDQ:\n\n` +
+        `${lineas.join("\n")}\n` +
+        `Total: ${fmt(total)}\n` +
+        `Retiro: ${cliente}\n` +
+        (acl ? `Aclaraciones: ${acl}\n` : "") +
+        `Alias: ${ALIAS}\n\n` +
+        `Adjunto el comprobante de pago.`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
     }
 
-    function cerrarModal() {
-      document.getElementById("bankModal").classList.remove("open");
-    }
-
-    function cerrarSiFondo(e) {
-      if (e.target.id === "bankModal") cerrarModal();
-    }
-
-    function irABanco(nombre, appScheme, fallbackUrl) {
-      const status = document.getElementById("statusMsg");
-      status.textContent = `Abriendo ${nombre}... Pegá "${ALIAS}" al transferir.`;
-
-      const inicio = Date.now();
-      window.location.href = appScheme;
-
-      setTimeout(() => {
-        if (document.visibilityState === "visible" && Date.now() - inicio < 1800) {
-          window.open(fallbackUrl, "_blank", "noopener,noreferrer");
-        }
-      }, 1100);
-    }
+    renderCards(ENSALADAS, "lista-ensaladas");
+    renderCards(ROLLOS, "lista-rollos");
+    renderCombos();
+    renderCards(FRUTAS, "lista-frutas");
+    actualizarTotal();
   </script>
 </body>
 </html>
