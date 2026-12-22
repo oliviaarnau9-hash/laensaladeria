@@ -222,58 +222,6 @@
       color: #fff; font-weight: 700; cursor: pointer; font-size: 0.86rem;
     }
 
-    .pagar-box {
-      margin-top: 14px;
-      background: #ffffff;
-      border: 1px solid var(--borde);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .pagar-titulo {
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: var(--verde-oscuro);
-      margin-bottom: 8px;
-    }
-
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    @media (max-width: 460px) {
-      .apps-grid { grid-template-columns: 1fr; }
-    }
-
-    .btn-app {
-      padding: 11px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--verde);
-      background: #f4fbf7;
-      color: var(--verde-oscuro);
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .btn-app:hover {
-      background: #dcf3e6;
-    }
-
-    .btn-app span.tag {
-      font-size: 0.74rem;
-      background: var(--verde);
-      color: #fff;
-      padding: 3px 7px;
-      border-radius: 999px;
-    }
-
     .cartel-retiro {
       margin-top: 12px;
       background: #fff8e6;
@@ -381,29 +329,6 @@
       </div>
       <div class="msg" id="copyMsg" style="text-align:left;margin-top:6px;min-height:0;"></div>
 
-      <div class="pagar-box">
-        <div class="pagar-titulo">Pagar (copia el alias y abre la app)</div>
-        <div class="apps-grid">
-          <button type="button" class="btn-app" onclick="pagarConApp('Mercado Pago', 'mercadopago://home', 'https://www.mercadopago.com.ar')">
-            <span>Mercado Pago</span>
-            <span class="tag">Pagar</span>
-          </button>
-          <button type="button" class="btn-app" onclick="pagarConApp('Cuenta DNI', 'cuentadni://', 'https://www.bancoprovincia.com.ar/CDN/Get/Cuenta_DNI')">
-            <span>Cuenta DNI</span>
-            <span class="tag">Pagar</span>
-          </button>
-          <button type="button" class="btn-app" onclick="pagarConApp('Santander', 'santander://', 'https://www.santander.com.ar')">
-            <span>Santander</span>
-            <span class="tag">Pagar</span>
-          </button>
-          <button type="button" class="btn-app" onclick="pagarConApp('Modo / Bancos', 'modo://', 'https://www.modo.com.ar')">
-            <span>MODO / Otra app</span>
-            <span class="tag">Pagar</span>
-          </button>
-        </div>
-        <div class="msg" id="appMsg" style="text-align:left;margin-top:8px;min-height:18px;"></div>
-      </div>
-
       <div class="cartel-retiro" role="note">
         Llevá el comprobante al local y avisá ahí mismo: "Ya pagué mi pedido, es una ensalada" (y deciles cuál elegiste). ¡Gracias, esperamos que te guste!
       </div>
@@ -505,43 +430,18 @@
       return total;
     }
 
-    async function copiarAliasTexto() {
+    async function copiarAlias() {
+      const msg = document.getElementById("copyMsg");
       try {
         await navigator.clipboard.writeText(ALIAS);
-        return true;
+        msg.textContent = "Alias copiado.";
       } catch {
-        return false;
+        msg.textContent = "Copiá manualmente: " + ALIAS;
       }
     }
 
-    async function copiarAlias() {
-      const msg = document.getElementById("copyMsg");
-      const ok = await copiarAliasTexto();
-      msg.textContent = ok ? "Alias copiado." : "Copiá manualmente: " + ALIAS;
-    }
-
-    async function pagarConApp(nombreApp, deepLink, fallbackUrl) {
-      const appMsg = document.getElementById("appMsg");
-      const ok = await copiarAliasTexto();
-      const total = actualizarTotal();
-      const montoTexto = total > 0 ? ` Total: ${fmt(total)}.` : "";
-
-      appMsg.textContent = ok
-        ? `Alias "${ALIAS}" copiado.${montoTexto} Abriendo ${nombreApp}...`
-        : `Copiá el alias "${ALIAS}".${montoTexto} Abriendo ${nombreApp}...`;
-
-      const inicio = Date.now();
-      window.location.href = deepLink;
-
-      setTimeout(() => {
-        if (!document.hidden && Date.now() - inicio < 2200) {
-          window.open(fallbackUrl, "_blank", "noopener,noreferrer");
-        }
-      }, 900);
-    }
-
     function compartirComprobante() {
-      const texto = `Hola! Te comparto el comprobante de pago.`;
+      const texto = `Envío el comprobante.`;
       window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
     }
 
