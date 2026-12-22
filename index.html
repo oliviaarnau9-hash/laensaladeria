@@ -239,8 +239,37 @@
       font-size: 1.18rem; font-weight: 800; padding-top: 12px; border-top: 1px solid var(--borde);
     }
 
+    .acciones-comprobante {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .btn-galeria {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--verde);
+      background: #edf9f2;
+      color: var(--verde-oscuro);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-galeria:hover {
+      background: #dcf3e6;
+    }
+
+    .archivo-info {
+      font-size: 0.84rem;
+      color: #4b6b5c;
+      text-align: center;
+      min-height: 18px;
+    }
+
     .btn-ws {
-      margin-top: 14px; width: 100%; padding: 15px; border: none; border-radius: 14px;
+      width: 100%; padding: 15px; border: none; border-radius: 14px;
       background: #16a34a; color: #fff; font-size: 1rem; font-weight: 800; cursor: pointer;
       box-shadow: 0 8px 18px rgba(22, 163, 74, 0.25);
     }
@@ -339,9 +368,23 @@
       <span id="totalTxt">$0</span>
     </div>
 
-    <button type="button" class="btn-ws" onclick="compartirComprobante()">
-      Compartir comprobante por WhatsApp
-    </button>
+    <div class="acciones-comprobante">
+      <input
+        type="file"
+        id="inputComprobante"
+        accept="image/*"
+        style="display:none"
+        onchange="onComprobanteElegido(event)"
+      />
+      <button type="button" class="btn-galeria" onclick="abrirGaleria()">
+        Elegir comprobante de galería
+      </button>
+      <div class="archivo-info" id="archivoInfo"></div>
+
+      <button type="button" class="btn-ws" onclick="compartirComprobante()">
+        Compartir comprobante por WhatsApp
+      </button>
+    </div>
 
     <div class="cartel-fondo" role="alert">
       IMPORTANTE: ¡Solo podes retirar tu pedido si está pago! Por favor respetar este ítem para agilizar el proceso de compra.
@@ -351,6 +394,7 @@
   <script>
     const WHATSAPP_NUMERO = "5492284695564";
     const ALIAS = "laensaladeria1";
+    let archivoComprobante = null;
 
     const ENSALADAS = [
       { id: "ens-sc", nombre: "Ensalada Súper César", ingredientes: "Lechuga, huevo, jamón, crutons, queso sardo, salsa casera, pollo y aceitunas", precio: 7000, img: "ensalada super.jpeg" },
@@ -440,8 +484,37 @@
       }
     }
 
-    function compartirComprobante() {
-      const texto = `Envío el comprobante.`;
+    function abrirGaleria() {
+      document.getElementById("inputComprobante").click();
+    }
+
+    function onComprobanteElegido(event) {
+      const file = event.target.files && event.target.files[0];
+      archivoComprobante = file || null;
+      document.getElementById("archivoInfo").textContent = archivoComprobante
+        ? `Seleccionado: ${archivoComprobante.name}`
+        : "";
+    }
+
+    async function compartirComprobante() {
+      const texto = `Hola! Te comparto el comprobante de pago.`;
+      const info = document.getElementById("archivoInfo");
+
+      if (archivoComprobante && navigator.canShare && navigator.canShare({ files: [archivoComprobante] })) {
+        try {
+          await navigator.share({
+            text: texto,
+            files: [archivoComprobante]
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      if (archivoComprobante) {
+        info.textContent = `Archivo "${archivoComprobante.name}" elegido. En WhatsApp tocá el clip/cámara para adjuntarlo.`;
+      }
       window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
     }
 
