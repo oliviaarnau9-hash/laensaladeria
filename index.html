@@ -207,6 +207,45 @@
       color: #fff; font-weight: 700; cursor: pointer; font-size: 0.86rem;
     }
 
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-app {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--verde);
+      background: #ffffff;
+      color: var(--verde-oscuro);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-app:hover {
+      background: #dcf3e6;
+    }
+
+    .mas-apps {
+      margin-top: 8px;
+    }
+
+    .mas-apps summary {
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--verde-oscuro);
+      list-style: none;
+      padding: 6px 2px;
+    }
+
     .cartel-pasos {
       margin-top: 12px;
       background: #fff8e6;
@@ -313,6 +352,35 @@
         <button type="button" class="btn-mini" onclick="copiarAlias()">Copiar alias</button>
       </div>
       <div class="msg" id="copyMsg" style="text-align:left;margin-top:6px;min-height:0;"></div>
+
+      <div class="apps-grid">
+        <a class="btn-app" href="cuentadni://" onclick="copiarAlias()">Cuenta DNI</a>
+        <a class="btn-app" href="mercadopago://home" onclick="copiarAlias()">Mercado Pago</a>
+        <a class="btn-app" href="modo://" onclick="copiarAlias()">MODO</a>
+        <a class="btn-app" href="santander://" onclick="copiarAlias()">Santander</a>
+      </div>
+
+      <details class="mas-apps">
+        <summary>Ver más bancos y billeteras</summary>
+        <div class="apps-grid">
+          <a class="btn-app" href="galicia://" onclick="copiarAlias()">Galicia</a>
+          <a class="btn-app" href="bbva://" onclick="copiarAlias()">BBVA</a>
+          <a class="btn-app" href="brubank://" onclick="copiarAlias()">Brubank</a>
+          <a class="btn-app" href="uala://" onclick="copiarAlias()">Ualá</a>
+          <a class="btn-app" href="naranjax://" onclick="copiarAlias()">Naranja X</a>
+          <a class="btn-app" href="personalpay://" onclick="copiarAlias()">Personal Pay</a>
+          <a class="btn-app" href="prex://" onclick="copiarAlias()">Prex</a>
+          <a class="btn-app" href="astropay://" onclick="copiarAlias()">AstroPay</a>
+          <a class="btn-app" href="belo://" onclick="copiarAlias()">Belo</a>
+          <a class="btn-app" href="bna://" onclick="copiarAlias()">BNA+</a>
+          <a class="btn-app" href="icbc://" onclick="copiarAlias()">ICBC</a>
+          <a class="btn-app" href="macro://" onclick="copiarAlias()">Macro</a>
+          <a class="btn-app" href="hsbc://" onclick="copiarAlias()">HSBC</a>
+          <a class="btn-app" href="supervielle://" onclick="copiarAlias()">Supervielle</a>
+          <a class="btn-app" href="credicoop://" onclick="copiarAlias()">Credicoop</a>
+          <a class="btn-app" href="ciudad://" onclick="copiarAlias()">Banco Ciudad</a>
+        </div>
+      </details>
 
       <div class="cartel-pasos" role="note">
         <ol>
