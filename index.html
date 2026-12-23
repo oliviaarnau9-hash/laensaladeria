@@ -1,3 +1,6 @@
+¡Sí, queda súper limpio y evita confusiones si piden más de un combo! Acá tenés el `index.html` completo con solo el contador de combos, la aclaración de que es a elección y el paréntesis explicando que se elige en el local (manteniendo todo lo demás: alias `laensaladeria1`, WhatsApp `5492284695564`, Instagram `@laensaladeriamdq_`, los 3 pasos, el cartel final y las rutas de fotos del repo).
+
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -163,13 +166,14 @@
       display: flex;
       gap: 12px;
       padding: 12px;
+      align-items: center;
     }
 
     .combo-img-side {
       width: 36%;
       max-width: 190px;
       min-width: 110px;
-      height: auto;
+      height: 125px;
       object-fit: cover;
       border-radius: 12px;
       background: #dff4e8;
@@ -180,34 +184,18 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
     }
 
     .combo-note {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       color: #2f6e51;
       font-weight: 600;
-      line-height: 1.32;
-    }
-
-    .combo-selects {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .combo-selects select {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--borde);
-      background: #fff;
-      color: var(--verde-oscuro);
-      font-size: 0.82rem;
+      line-height: 1.38;
     }
 
     @media (max-width: 460px) {
-      .combo-box { flex-direction: column; }
+      .combo-box { flex-direction: column; align-items: stretch; }
       .combo-img-side { width: 100%; max-width: none; height: 140px; }
     }
 
@@ -304,9 +292,8 @@
           <span class="item-price">$12.000</span>
         </div>
         <p class="combo-note">
-          Combo a elección: cuando vayas al local, avisanos qué ensalada y cuál rollo elegís.
+          Combo a elección (se elige en el local).
         </p>
-        <div id="combos-detalle" class="combo-selects"></div>
         <div class="card-foot" style="justify-content:flex-end; margin-top: 4px;">
           <div class="qty">
             <button type="button" onclick="cambiarCombo(-1)">−</button>
@@ -380,7 +367,6 @@
     const cant = {};
     TODOS.forEach(p => cant[p.id] = 0);
     let cantCombo = 0;
-    const combosElegidos = [];
 
     const fmt = n => "$" + n.toLocaleString("es-AR");
 
@@ -410,34 +396,6 @@
       `).join("");
     }
 
-    function opcionesHtml(lista, seleccionado) {
-      return lista.map(item =>
-        `<option value="${item.nombre}"${item.nombre === seleccionado ? " selected" : ""}>${item.nombre}</option>`
-      ).join("");
-    }
-
-    function renderCombos() {
-      const cont = document.getElementById("combos-detalle");
-      document.getElementById("c-combo").textContent = cantCombo;
-
-      if (cantCombo === 0) {
-        cont.innerHTML = "";
-        return;
-      }
-
-      cont.innerHTML = combosElegidos.map((c, idx) => `
-        <div style="border-top:1px dashed var(--borde);padding-top:6px;">
-          <div style="font-size:0.78rem;font-weight:800;margin-bottom:4px;">Combo ${idx + 1}</div>
-          <select onchange="combosElegidos[${idx}].ensalada = this.value">
-            ${opcionesHtml(ENSALADAS, c.ensalada)}
-          </select>
-          <select style="margin-top:4px;" onchange="combosElegidos[${idx}].rollo = this.value">
-            ${opcionesHtml(ROLLOS, c.rollo)}
-          </select>
-        </div>
-      `).join("");
-    }
-
     function cambiar(id, delta) {
       cant[id] = Math.max(0, cant[id] + delta);
       document.getElementById("c-" + id).textContent = cant[id];
@@ -445,16 +403,8 @@
     }
 
     function cambiarCombo(delta) {
-      if (delta > 0) {
-        combosElegidos.push({
-          ensalada: ENSALADAS[0].nombre,
-          rollo: ROLLOS[0].nombre
-        });
-      } else if (delta < 0 && combosElegidos.length > 0) {
-        combosElegidos.pop();
-      }
-      cantCombo = combosElegidos.length;
-      renderCombos();
+      cantCombo = Math.max(0, cantCombo + delta);
+      document.getElementById("c-combo").textContent = cantCombo;
       actualizarTotal();
     }
 
@@ -482,7 +432,6 @@
 
     renderCards(ENSALADAS, "lista-ensaladas");
     renderCards(ROLLOS, "lista-rollos");
-    renderCombos();
     renderCards(FRUTAS, "lista-frutas");
     actualizarTotal();
   </script>
