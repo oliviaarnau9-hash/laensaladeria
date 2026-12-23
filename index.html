@@ -196,22 +196,40 @@
       .combo-img-side { width: 100%; max-width: none; height: 140px; }
     }
 
+    .total-bar {
+      margin-top: 20px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 1.18rem; font-weight: 800; padding-top: 12px; border-top: 1px solid var(--borde);
+    }
+
     .box-pago {
-      margin-top: 18px; background: #edf9f2; border: 1px dashed var(--verde);
+      margin-top: 14px; background: #edf9f2; border: 1px dashed var(--verde);
       border-radius: 16px; padding: 14px;
     }
-    .alias-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .alias-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .alias-row strong { font-size: 1.08rem; }
     .btn-mini {
-      padding: 9px 13px; border-radius: 10px; border: none; background: var(--verde);
-      color: #fff; font-weight: 700; cursor: pointer; font-size: 0.86rem;
+      padding: 10px 16px; border-radius: 10px; border: none; background: var(--verde);
+      color: #fff; font-weight: 800; cursor: pointer; font-size: 0.9rem;
+    }
+    .btn-mini.copiado {
+      background: var(--verde-oscuro);
+    }
+
+    .menu-bancos {
+      display: none;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--borde);
+    }
+    .menu-bancos.visible {
+      display: block;
     }
 
     .apps-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .btn-app {
@@ -260,11 +278,6 @@
     .cartel-pasos ol {
       padding-left: 18px;
       margin: 0;
-    }
-
-    .total-bar {
-      margin-top: 18px; display: flex; justify-content: space-between; align-items: center;
-      font-size: 1.18rem; font-weight: 800; padding-top: 12px; border-top: 1px solid var(--borde);
     }
 
     .btn-ws {
@@ -343,44 +356,52 @@
     <div class="cat-title">Ensalada de fruta ($4.000)</div>
     <div id="lista-frutas" class="grid-2"></div>
 
+    <div class="total-bar">
+      <span>Total estimado</span>
+      <span id="totalTxt">$0</span>
+    </div>
+
     <div class="box-pago">
       <div class="alias-row">
         <div>
           <div style="font-size:0.78rem;font-weight:700;color:#2f6e51;">ALIAS PARA TRANSFERIR</div>
           <strong id="aliasVal">laensaladeria1</strong>
         </div>
-        <button type="button" class="btn-mini" onclick="copiarAlias()">Copiar alias</button>
+        <button type="button" id="btnCopiarAlias" class="btn-mini" onclick="copiarYDesplegarBancos()">Copiar alias</button>
       </div>
       <div class="msg" id="copyMsg" style="text-align:left;margin-top:6px;min-height:0;"></div>
 
-      <div class="apps-grid">
-        <a class="btn-app" href="cuentadni://" onclick="copiarAlias()">Cuenta DNI</a>
-        <a class="btn-app" href="mercadopago://home" onclick="copiarAlias()">Mercado Pago</a>
-        <a class="btn-app" href="modo://" onclick="copiarAlias()">MODO</a>
-        <a class="btn-app" href="santander://" onclick="copiarAlias()">Santander</a>
-      </div>
-
-      <details class="mas-apps">
-        <summary>Ver más bancos y billeteras</summary>
+      <div id="menuBancos" class="menu-bancos" aria-live="polite">
+        <div style="font-size:0.8rem;font-weight:800;color:#2f6e51;">Elegí tu banco o billetera:</div>
         <div class="apps-grid">
-          <a class="btn-app" href="galicia://" onclick="copiarAlias()">Galicia</a>
-          <a class="btn-app" href="bbva://" onclick="copiarAlias()">BBVA</a>
-          <a class="btn-app" href="brubank://" onclick="copiarAlias()">Brubank</a>
-          <a class="btn-app" href="uala://" onclick="copiarAlias()">Ualá</a>
-          <a class="btn-app" href="naranjax://" onclick="copiarAlias()">Naranja X</a>
-          <a class="btn-app" href="personalpay://" onclick="copiarAlias()">Personal Pay</a>
-          <a class="btn-app" href="prex://" onclick="copiarAlias()">Prex</a>
-          <a class="btn-app" href="astropay://" onclick="copiarAlias()">AstroPay</a>
-          <a class="btn-app" href="belo://" onclick="copiarAlias()">Belo</a>
-          <a class="btn-app" href="bna://" onclick="copiarAlias()">BNA+</a>
-          <a class="btn-app" href="icbc://" onclick="copiarAlias()">ICBC</a>
-          <a class="btn-app" href="macro://" onclick="copiarAlias()">Macro</a>
-          <a class="btn-app" href="hsbc://" onclick="copiarAlias()">HSBC</a>
-          <a class="btn-app" href="supervielle://" onclick="copiarAlias()">Supervielle</a>
-          <a class="btn-app" href="credicoop://" onclick="copiarAlias()">Credicoop</a>
-          <a class="btn-app" href="ciudad://" onclick="copiarAlias()">Banco Ciudad</a>
+          <a class="btn-app" href="cuentadni://">Cuenta DNI</a>
+          <a class="btn-app" href="mercadopago://home">Mercado Pago</a>
+          <a class="btn-app" href="modo://">MODO</a>
+          <a class="btn-app" href="santander://">Santander</a>
         </div>
-      </details>
+
+        <details class="mas-apps">
+          <summary>Ver más bancos y billeteras</summary>
+          <div class="apps-grid">
+            <a class="btn-app" href="galicia://">Galicia</a>
+            <a class="btn-app" href="bbva://">BBVA</a>
+            <a class="btn-app" href="brubank://">Brubank</a>
+            <a class="btn-app" href="uala://">Ualá</a>
+            <a class="btn-app" href="naranjax://">Naranja X</a>
+            <a class="btn-app" href="personalpay://">Personal Pay</a>
+            <a class="btn-app" href="prex://">Prex</a>
+            <a class="btn-app" href="astropay://">AstroPay</a>
+            <a class="btn-app" href="belo://">Belo</a>
+            <a class="btn-app" href="bna://">BNA+</a>
+            <a class="btn-app" href="icbc://">ICBC</a>
+            <a class="btn-app" href="macro://">Macro</a>
+            <a class="btn-app" href="hsbc://">HSBC</a>
+            <a class="btn-app" href="supervielle://">Supervielle</a>
+            <a class="btn-app" href="credicoop://">Credicoop</a>
+            <a class="btn-app" href="ciudad://">Banco Ciudad</a>
+          </div>
+        </details>
+      </div>
 
       <div class="cartel-pasos" role="note">
         <ol>
@@ -389,11 +410,6 @@
           <li>(Opcional) Enviámelo por WhatsApp</li>
         </ol>
       </div>
-    </div>
-
-    <div class="total-bar">
-      <span>Total estimado</span>
-      <span id="totalTxt">$0</span>
     </div>
 
     <button type="button" class="btn-ws" onclick="compartirComprobante()">
@@ -480,14 +496,21 @@
       return total;
     }
 
-    async function copiarAlias() {
+    async function copiarYDesplegarBancos() {
+      const btn = document.getElementById("btnCopiarAlias");
       const msg = document.getElementById("copyMsg");
+      const menu = document.getElementById("menuBancos");
+
       try {
         await navigator.clipboard.writeText(ALIAS);
         msg.textContent = "Alias copiado.";
       } catch {
         msg.textContent = "Copiá manualmente: " + ALIAS;
       }
+
+      btn.textContent = "Copiado ✓";
+      btn.classList.add("copiado");
+      menu.classList.add("visible");
     }
 
     function compartirComprobante() {
