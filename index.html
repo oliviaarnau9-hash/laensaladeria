@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>La Ensaladería MDQ | Pedidos para retirar</title>
+  <meta property="og:title" content="La Ensaladería MDQ | Pedidos para retirar" />
+  <meta property="og:description" content="Elegí tu pedido, transferí con el alias laensaladeria1 y pasá a retirar por Luro y Santa Fe." />
+  <meta property="og:url" content="https://laensaladeria-v2va.vercel.app/" />
+  <meta property="og:image" content="https://laensaladeria-v2va.vercel.app/logo.png" />
   <style>
     :root {
       --verde: #00a859;
@@ -391,31 +395,31 @@
       <div id="menuBancos" class="menu-bancos" aria-live="polite">
         <div style="font-size:0.8rem;font-weight:800;color:#2f6e51;">Elegí tu banco o billetera:</div>
         <div class="apps-grid">
-          <a class="btn-app" href="cuentadni://">Cuenta DNI</a>
-          <a class="btn-app" href="mercadopago://home">Mercado Pago</a>
-          <a class="btn-app" href="modo://">MODO</a>
-          <a class="btn-app" href="santander://">Santander</a>
+          <a class="btn-app" href="cuentadni://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">Cuenta DNI</a>
+          <a class="btn-app" href="mercadopago://home" onclick="registrarEvento('abrir_banco', this.textContent.trim())">Mercado Pago</a>
+          <a class="btn-app" href="modo://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">MODO</a>
+          <a class="btn-app" href="santander://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">Santander</a>
         </div>
 
         <details class="mas-apps">
           <summary>Ver más bancos y billeteras</summary>
           <div class="apps-grid">
-            <a class="btn-app" href="galicia://">Galicia</a>
-            <a class="btn-app" href="bbva://">BBVA</a>
-            <a class="btn-app" href="brubank://">Brubank</a>
-            <a class="btn-app" href="uala://">Ualá</a>
-            <a class="btn-app" href="naranjax://">Naranja X</a>
-            <a class="btn-app" href="personalpay://">Personal Pay</a>
-            <a class="btn-app" href="prex://">Prex</a>
-            <a class="btn-app" href="astropay://">AstroPay</a>
-            <a class="btn-app" href="belo://">Belo</a>
-            <a class="btn-app" href="bna://">BNA+</a>
-            <a class="btn-app" href="icbc://">ICBC</a>
-            <a class="btn-app" href="macro://">Macro</a>
-            <a class="btn-app" href="hsbc://">HSBC</a>
-            <a class="btn-app" href="supervielle://">Supervielle</a>
-            <a class="btn-app" href="credicoop://">Credicoop</a>
-            <a class="btn-app" href="ciudad://">Banco Ciudad</a>
+            <a class="btn-app" href="galicia://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">Galicia</a>
+            <a class="btn-app" href="bbva://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">BBVA</a>
+            <a class="btn-app" href="brubank://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">Brubank</a>
+            <a class="btn-app" href="uala://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">Ualá</a>
+            <a class="btn-app" href="naranjax://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">Naranja X</a>
+            <a class="btn-app" href="personalpay://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">Personal Pay</a>
+            <a class="btn-app" href="prex://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">Prex</a>
+            <a class="btn-app" href="astropay://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">AstroPay</a>
+            <a class="btn-app" href="belo://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">Belo</a>
+            <a class="btn-app" href="bna://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">BNA+</a>
+            <a class="btn-app" href="icbc://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">ICBC</a>
+            <a class="btn-app" href="macro://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">Macro</a>
+            <a class="btn-app" href="hsbc://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">HSBC</a>
+            <a class="btn-app" href="supervielle://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">Supervielle</a>
+            <a class="btn-app" href="credicoop://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">Credicoop</a>
+            <a class="btn-app" href="ciudad://" onclick="registrarEvento('abrir_banco', this.textContent.trim())">Banco Ciudad</a>
           </div>
         </details>
       </div>
@@ -442,6 +446,26 @@
   <script>
     const WHATSAPP_NUMERO = "5492284695564";
     const ALIAS = "laensaladeria1";
+
+    // Pegá acá tu URL de Apps Script (la que termina en /exec)
+    const TRACK_URL = "https://script.google.com/macros/s/AKfycbw3VyYuhUnlFRDJcuDXqJYZAHEN2aVr1cUPCq2hx7eWv_4aDqbtxejBEAXMYGr8HxDiFA/exec";
+    const ORIGEN_WEB = new URLSearchParams(window.location.search).get("origen") || "directo";
+
+    function registrarEvento(evento, detalle = "") {
+      if (!TRACK_URL || TRACK_URL.includes("PEGA_AQUI")) return;
+      const payload = JSON.stringify({
+        evento,
+        detalle,
+        total_estimado: actualizarTotal(),
+        origen: ORIGEN_WEB
+      });
+      fetch(TRACK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: payload
+      }).catch(() => {});
+    }
 
     const ENSALADAS = [
       { id: "ens-sc", nombre: "Ensalada Súper César", ingredientes: "Lechuga, huevo, jamón, crutons, queso sardo, salsa casera, pollo y aceitunas", precio: 7000, img: "ensalada super.jpeg" },
@@ -529,9 +553,11 @@
       btn.textContent = "Copiado ✓";
       btn.classList.add("copiado");
       menu.classList.add("visible");
+      registrarEvento("copiar_alias", ALIAS);
     }
 
     function compartirComprobante() {
+      registrarEvento("click_whatsapp_comprobante");
       const texto = `Hola! Te comparto el comprobante de pago.`;
       window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
     }
