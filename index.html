@@ -163,13 +163,14 @@
       display: flex;
       gap: 12px;
       padding: 12px;
+      align-items: center;
     }
 
     .combo-img-side {
       width: 36%;
       max-width: 190px;
       min-width: 110px;
-      height: auto;
+      height: 125px;
       object-fit: cover;
       border-radius: 12px;
       background: #dff4e8;
@@ -180,34 +181,18 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
     }
 
     .combo-note {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       color: #2f6e51;
       font-weight: 600;
-      line-height: 1.32;
-    }
-
-    .combo-selects {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .combo-selects select {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--borde);
-      background: #fff;
-      color: var(--verde-oscuro);
-      font-size: 0.82rem;
+      line-height: 1.38;
     }
 
     @media (max-width: 460px) {
-      .combo-box { flex-direction: column; }
+      .combo-box { flex-direction: column; align-items: stretch; }
       .combo-img-side { width: 100%; max-width: none; height: 140px; }
     }
 
@@ -304,12 +289,8 @@
           <span class="item-price">$12.000</span>
         </div>
         <p class="combo-note">
-          Combo a elección: cuando vayas al local, avisanos qué ensalada y cuál rollo elegís.
+          Combo a elección (se elige en el local).
         </p>
-        <div class="combo-selects">
-          <select id="combo-ensalada"></select>
-          <select id="combo-rollo"></select>
-        </div>
         <div class="card-foot" style="justify-content:flex-end; margin-top: 4px;">
           <div class="qty">
             <button type="button" onclick="cambiarCombo(-1)">−</button>
@@ -412,13 +393,6 @@
       `).join("");
     }
 
-    function renderCombos() {
-      document.getElementById("combo-ensalada").innerHTML =
-        ENSALADAS.map(e => `<option value="${e.nombre}">${e.nombre}</option>`).join("");
-      document.getElementById("combo-rollo").innerHTML =
-        ROLLOS.map(r => `<option value="${r.nombre}">${r.nombre}</option>`).join("");
-    }
-
     function cambiar(id, delta) {
       cant[id] = Math.max(0, cant[id] + delta);
       document.getElementById("c-" + id).textContent = cant[id];
@@ -455,7 +429,6 @@
 
     renderCards(ENSALADAS, "lista-ensaladas");
     renderCards(ROLLOS, "lista-rollos");
-    renderCombos();
     renderCards(FRUTAS, "lista-frutas");
     actualizarTotal();
   </script>
